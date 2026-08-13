@@ -5,6 +5,7 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 
 load_dotenv(dotenv_path="/Users/franziskadietsche/Desktop/clowdex/.env")
+load_dotenv()  # Fallback: liest lokale .env im Projektordner (falls vorhanden)
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "hookschmiedin-secret-2026")
@@ -16,7 +17,7 @@ HOOK_SYSTEM_PROMPT = """Du bist die Hook-Schmiedin – eine Expertin für Instag
 
 Deine Hook-Regeln:
 - Ein Hook muss in 1 SEKUNDE Aufmerksamkeit stoppen
-- Immer Gegenwart (Present Tense) – als würde es JETZT passieren
+- IMMER Gegenwart (Präsens) – als würde es JETZT passieren. Vergangenheitsform ist VERBOTEN. Kein "hatte", "war", "habe... übersehen", "hat geschrien" – alles muss im Hier und Jetzt passieren.
 - Schockierend, provokativ, kontrovers ODER emotional
 - KEINE Fragen im Hook
 - Ich-Form, kein Zeigefinger
